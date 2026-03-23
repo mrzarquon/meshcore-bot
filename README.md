@@ -23,8 +23,10 @@ A Python bot that connects to MeshCore mesh networks via serial port, BLE, or TC
 ## Requirements
 
 - Python 3.7+
-- MeshCore-compatible device (Heltec V3, RAK Wireless, etc.)
+- MeshCore-compatible device (Heltec V3, RAK Wireless, etc.) running **firmware 1.14 or later**
 - USB cable or BLE capability
+
+> **Firmware note:** The default `prefix_bytes = 3` setting requires firmware 1.14+ on the nodes carrying the bot's traffic. This caps outgoing hop propagation at 16 hops and makes bot traffic traceable by mesh operators. Update your mesh to 1.14 before deploying the bot.
 
 ## Installation
 
@@ -168,7 +170,8 @@ rate_limit_seconds = 2            # Global: min seconds between any bot reply
 bot_tx_rate_limit_seconds = 1.0   # Min seconds between bot transmissions
 per_user_rate_limit_seconds = 5   # Per-user: min seconds between replies to same user (pubkey or name)
 per_user_rate_limit_enabled = true
-startup_advert = flood            # Send advert on startup
+prefix_bytes = 3                  # Path encoding byte width (firmware 1.14+); 3 = 16-hop ceiling, full traceability
+startup_advert = false            # flood sends a network-wide advert on every restart; leave false unless needed
 ```
 
 ### Keywords
@@ -185,6 +188,8 @@ help = "Bot Help: test, ping, help, hello, cmd, wx, aqi, sun, moon, solar, hfcon
 [Channels]
 monitor_channels = general,test,emergency  # Channels to monitor
 respond_to_dms = true                      # Enable DM responses
+flood_scope = robot                        # Regional scope — replace "robot" with your local region name
+max_response_hops = 6                      # Ignore messages that arrived via 6+ hops
 # Optional: limit channel responses to certain keywords (DM gets all triggers)
 # channel_keywords = help,ping,test,hello
 ```

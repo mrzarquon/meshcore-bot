@@ -5,8 +5,10 @@ Get meshcore-bot running on your machine in a few minutes.
 ## Requirements
 
 - **Python 3.7+**
-- **MeshCore-compatible device** (Heltec V3, RAK Wireless, etc.)
+- **MeshCore-compatible device** (Heltec V3, RAK Wireless, etc.) running **firmware 1.14 or later**
 - **Connection**: USB cable, BLE, or TCP/IP to the device
+
+> **Firmware note:** The default configuration uses `prefix_bytes = 3`, which requires firmware 1.14+ on the nodes carrying the bot's traffic. This setting caps the bot's outgoing hop propagation at 16 hops and makes bot-originating traffic traceable to a specific repeater. If your mesh has not been updated to 1.14, update it before deploying the bot — running an automated node on an outdated mesh is the operator's responsibility to resolve.
 
 ## Quick start (development)
 
@@ -31,7 +33,13 @@ Get meshcore-bot running on your machine in a few minutes.
      cp config.ini.minimal-example config.ini
      ```
 
-   Edit `config.ini`: set at least `[Connection]` (serial/BLE/TCP) and `[Bot]` (e.g. `bot_name`).
+   Edit `config.ini`: set at least `[Connection]` (serial/BLE/TCP) and `[Bot]` (e.g. `bot_name`, `bot_latitude`, `bot_longitude`).
+
+   Before going live, also check the community guardrail defaults in `[Channels]`:
+   - `flood_scope` — set to your regional scope name (default `robot`; check with your local Mesh users as what region is preferred, the MeshCore app can discover and list which regions are available)
+   - `max_response_hops` — leave at `6` unless your service area genuinely spans more hops
+
+   See [Configuration](configuration.md) for details on these settings.
 
 3. **Run**
 

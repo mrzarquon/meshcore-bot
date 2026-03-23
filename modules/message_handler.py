@@ -2773,11 +2773,27 @@ class MessageHandler:
         # Check if bot is enabled
         if not self.bot.config.getboolean('Bot', 'enabled'):
             return False
-        
+
         # Check if sender is banned (starts-with matching)
         if self.bot.command_manager.is_user_banned(message.sender_id):
             self.logger.debug(f"Ignoring message from banned user: {message.sender_id}")
             return False
+
+        # Community guardrail: ignore messages that arrived via too many hops.
+        # Default is 6. Users may raise this, but the check cannot be removed:
+        # the fallback of 6 applies when the key is absent and a floor of 1 is
+        # enforced so that setting 0 or a negative value cannot bypass the check.
+        max_response_hops = max(1, self.bot.config.getint('Channels', 'max_response_hops', fallback=6))
+        if message.hops is not None:
+            try:
+                if int(message.hops) >= max_response_hops:
+                    self.logger.debug(
+                        f"Ignoring message from {message.sender_id}: "
+                        f"{message.hops} hops >= max_response_hops ({max_response_hops})"
+                    )
+                    return False
+            except (TypeError, ValueError):
+                pass
         
         # Check if channel is monitored (with command override support)
         if not message.is_dm and message.channel:

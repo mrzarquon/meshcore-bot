@@ -61,9 +61,11 @@ path_selection_preset = balanced
 
 ## Graph-Based Selection
 
-**Prefix length and graph conflation**
+**Prefix length and graph node identification**
 
-The graph stores edges using the bot’s prefix length ([Bot] `prefix_bytes`). Paths from packets can be 1-, 2-, or 3-byte encoded (per sender); when we record edges we normalize to the bot’s prefix. If the bot uses **prefix_bytes=1** (2 hex chars) and the mesh often uses 2-byte paths, **distinct links can be merged**: e.g. 7E42→8611 and 7E99→86FF both become a single edge (7e, 86). That can overcount observations and make path resolution ambiguous when several repeaters share the same short prefix. **Recommendation:** set `prefix_bytes` to match the mesh (e.g. 2 if most traffic is 2-byte) so the graph keeps finer resolution and the mesh viewer shows one node per prefix instead of collapsing many repeaters into one.
+When the bot records graph edges from observed advertisement traffic, it derives the *advertising node’s* graph ID by truncating that node’s full public key to `[Bot] prefix_bytes` hex characters. Other nodes’ path encodings — the relaying hops in the path — are stored using whatever byte width the originating node used (1, 2, or 3 bytes per hop as encoded in the packet). Operators and users can use any path encoding they like; the bot reads what arrives and stores it as-is.
+
+`prefix_bytes` is primarily a setting for the bot’s own outgoing traffic (see [Configuration](configuration.md#firmware-114-and-multi-byte-path-prefix)). Its only effect on graph storage is how the bot derives its own node ID and the advertiser’s node ID from full public keys.
 
 **`graph_based_validation`** (boolean)
 - Enable graph-based path validation using observed mesh connections

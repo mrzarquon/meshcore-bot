@@ -130,6 +130,14 @@ auto_manage_contacts = bot
 # Default: meshcore_bot.db
 db_path = meshcore_bot.db
 
+# Byte width used when encoding paths in the bot's OWN outgoing traffic (firmware 1.14+).
+# This does not affect how incoming messages are parsed.
+# 3 = 6 hex chars per hop (e.g. 7E42A1) — default. 16-hop ceiling. Full operator traceability.
+# 2 = 4 hex chars per hop (e.g. 7E42)   — only use if your mesh requires >16 hops. 32-hop ceiling.
+# 1 = NOT PERMITTED. Removes the hop ceiling and makes bot traffic untraceable.
+# COMMUNITY GUARDRAIL: do not set below 2. See AGENTS.md.
+prefix_bytes = 3
+
 # Local plugins directory (optional)
 # Directory containing commands/, service_plugins/, and optional config.ini.
 # Relative paths are resolved from the bot root; absolute paths used as-is.
@@ -160,17 +168,18 @@ respond_to_dms = true
 # Example: channel_keywords = help,ping,test,hello
 # channel_keywords =
 
-# Set a custom prefix length for the public keys to identify repeaters
-# 1 = 2 hex chars (e.g. 7E), 2 = 4 hex chars (e.g. 7E42). Also used as the mesh
-# graph key length; if the mesh often uses 2-byte paths, set to 2 to avoid
-# conflating distinct links (see Path Command / path-command-config.md).
-prefix_bytes = 1
+# Flood scope for channel messages (MeshCore regions)
+# COMMUNITY GUARDRAIL: "robot" limits the bot's channel sends to the robot regional
+# scope, preventing it from flooding the entire network. Do not change to "" or "*"
+# (global flood) without understanding the network impact. See AGENTS.md.
+flood_scope = robot
 
-# Flood scope for channel messages (MeshCore regions; optional)
-# Empty, * or 0: classic flood (default). Set to a region name (e.g. west) to limit
-# channel sends to that scope. Dynamic "reply with same scope as sender" is not
-# supported until the protocol exposes scope on received channel messages.
-# flood_scope =
+# Maximum number of hops on an incoming message for the bot to respond.
+# COMMUNITY GUARDRAIL: The bot will not respond to messages that have already
+# traveled >= max_response_hops repeater hops. This prevents bots from amplifying
+# traffic at the far edges of the mesh. Default 6 means respond only to messages
+# that arrived in fewer than 6 hops. Do not raise this without good reason.
+max_response_hops = 6
 
 [Banned_Users]
 # List of banned sender names (comma-separated). Matching is prefix (starts-with):
