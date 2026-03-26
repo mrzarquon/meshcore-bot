@@ -15,16 +15,15 @@ bot_latitude = 40.7128
 bot_longitude = -74.0060
 db_path = meshcore_bot.db
 # Byte width for the bot's own outgoing path encoding (firmware 1.14+).
-# 3 = 16-hop ceiling, full traceability (default). 2 = 32-hop ceiling (only if needed).
-# Do not set below 2. See AGENTS.md.
+# 3 = 16-hop ceiling and makes it easy to find if a bot is rogue
 prefix_bytes = 3
 
 [Channels]
 monitor_channels = general,test,emergency
 respond_to_dms = true
-# Flood scope (COMMUNITY GUARDRAIL: keep as "robot" — see AGENTS.md)
-flood_scope = robot
-# Max hops to respond to (COMMUNITY GUARDRAIL: keep at 6 or lower — see AGENTS.md)
+# Flood scope, change to a scope discovered by companion
+flood_scope = #robot
+# Don't reply to echoes
 max_response_hops = 6
 
 [Banned_Users]

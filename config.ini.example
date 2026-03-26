@@ -168,11 +168,14 @@ respond_to_dms = true
 # Example: channel_keywords = help,ping,test,hello
 # channel_keywords =
 
-# Flood scope for channel messages (MeshCore regions)
-# COMMUNITY GUARDRAIL: "robot" limits the bot's channel sends to the robot regional
-# scope, preventing it from flooding the entire network. Do not change to "" or "*"
-# (global flood) without understanding the network impact. See AGENTS.md.
-flood_scope = robot
+# Flood scope for channel messages (MeshCore regions; required)
+# robot (or #robot): Default, set to limit the scope of the messages being forwarded
+# without it or being set to Empty, * or 0, will cause every repeater that can hear
+# the message to repeat it, even if you don't think it is part of your mesh.
+# Check with your companion device to find regions that fit your area. 
+# The airtime on the mesh is a limited community resource, do not abuse it please.
+# DEV: 2026-03-26: scope needs # on it to match the value of a scope set in 1.14+
+flood_scope = #robot
 
 # Maximum number of hops on an incoming message for the bot to respond.
 # COMMUNITY GUARDRAIL: The bot will not respond to messages that have already

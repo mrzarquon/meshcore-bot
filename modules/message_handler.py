@@ -2786,10 +2786,10 @@ class MessageHandler:
         max_response_hops = max(1, self.bot.config.getint('Channels', 'max_response_hops', fallback=6))
         if message.hops is not None:
             try:
-                if int(message.hops) >= max_response_hops:
+                if int(message.hops) > max_response_hops:
                     self.logger.debug(
                         f"Ignoring message from {message.sender_id}: "
-                        f"{message.hops} hops >= max_response_hops ({max_response_hops})"
+                        f"{message.hops} hops > max_response_hops ({max_response_hops})"
                     )
                     return False
             except (TypeError, ValueError):

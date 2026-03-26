@@ -216,10 +216,12 @@ respond_to_dms = true
 # When set, only these triggers work in channels; DMs get all triggers.
 # channel_keywords =
 
-# Flood scope (COMMUNITY GUARDRAIL: keep as "robot" — see AGENTS.md)
-flood_scope = robot
+# Flood scope: prevents the bot from accidentally spamming other repeaters that
+# can't reply to it or aren't part of the local mesh you intend to work with 
+# DEV: 2026-03-26: scope needs # on it to match the value of a scope set in 1.14+
+flood_scope = #robot
 
-# Max hops to respond to (COMMUNITY GUARDRAIL: keep at 6 or lower — see AGENTS.md)
+# Don't reply to users who probably can't hear you, adjust as needed
 max_response_hops = 6
 
 [Banned_Users]
